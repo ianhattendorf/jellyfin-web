@@ -258,6 +258,14 @@ export async function getCommands(options) {
         });
     }
 
+    if (itemHelper.canEditBluRay(user, item) && options.editBluRay !== false) {
+        commands.push({
+            name: globalize.translate('BluRayEditor.EditBluRay'),
+            id: 'editbluray',
+            icon: 'settings_input_component'
+        });
+    }
+
     if (itemHelper.canEditLyrics(user, item)) {
         commands.push({
             name: globalize.translate('EditLyrics'),
@@ -498,6 +506,11 @@ function executeCommand(item, id, options) {
             case 'editlyrics':
                 import('./lyricseditor/lyricseditor').then(({ default: lyricseditor }) => {
                     lyricseditor.show(itemId, serverId).then(getResolveFunction(resolve, id, true), getResolveFunction(resolve, id));
+                });
+                break;
+            case 'editbluray':
+                import('./blurayEditor').then(({ default: blurayEditor }) => {
+                    blurayEditor.show(itemId, serverId).then(getResolveFunction(resolve, id, true), getResolveFunction(resolve, id));
                 });
                 break;
             case 'edit':

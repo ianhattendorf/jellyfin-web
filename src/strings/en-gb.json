@@ -1925,5 +1925,22 @@
     "HeaderSplitMedia": "Split Media Apart",
     "Creators": "Creators",
     "IndexNumber": "Index Number",
-    "NoCastTargets": "No cast targets available"
+    "NoCastTargets": "No cast targets available",
+    "Actions": "Actions",
+    "BluRayEditor.Chapters": "Chapters",
+    "BluRayEditor.Clips": "Clips",
+    "BluRayEditor.EditBluRay": "Edit Blu-ray",
+    "BluRayEditor.EffectivePlaylist": "Effective playlist: {0}",
+    "BluRayEditor.NoPlaylists": "No valid Blu-ray playlists were found for this item.",
+    "BluRayEditor.PlaylistLoadFailed": "Failed to load Blu-ray playlists.",
+    "BluRayEditor.PlaylistSaveFailed": "Failed to update Blu-ray playlist.",
+    "BluRayEditor.ResetAutomatic": "Reset automatic",
+    "BluRayEditor.State.automatic": "Automatic",
+    "BluRayEditor.State.default": "Default",
+    "BluRayEditor.State.selected": "Selected",
+    "BluRayEditor.Title": "Blu-ray playlists",
+    "BluRayEditor.UpdatingMediaInfo": "Updating media information...",
+    "BluRayEditor.UseTitle": "Use this title",
+    "Duration": "Duration",
+    "Selected": "Selected"
 }

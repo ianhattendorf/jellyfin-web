@@ -35,6 +35,7 @@ import datetime from 'scripts/datetime';
 import dom from 'utils/dom';
 import { renderComponent } from 'utils/reactUtils';
 import { download } from 'scripts/fileDownloader';
+import { mergeItemAndMediaSource } from './mediaSourceInfo';
 import libraryMenu from 'scripts/libraryMenu';
 import * as userSettings from 'scripts/settings/userSettings';
 import Dashboard from 'utils/dashboard';
@@ -141,6 +142,14 @@ function getSelectedMediaSource(page, mediaSources) {
     return mediaSources.filter(m => m.Id === mediaSourceId)[0];
 }
 
+function renderSelectedMediaSourceInfo(page, item, mediaSources) {
+    const selectedMediaSource = getSelectedMediaSource(page, mediaSources);
+
+    if (selectedMediaSource) {
+        renderMiscInfo(page, mergeItemAndMediaSource(item, selectedMediaSource));
+    }
+}
+
 function renderSeriesTimerSchedule(page, apiClient, seriesTimerId) {
     apiClient.getLiveTvTimers({
         UserId: apiClient.getCurrentUserId(),
@@ -214,7 +223,9 @@ function renderTrackSelections(page, instance, item, forceReload) {
 
     const currentValue = select.value;
 
-    const selectedId = mediaSources[0].Id;
+    const selectedId = mediaSources.some(mediaSource => mediaSource.Id === currentValue) ?
+        currentValue :
+        mediaSources[0].Id;
     select.innerHTML = mediaSources.map(function (v) {
         const selected = v.Id === selectedId ? ' selected' : '';
         return '<option value="' + v.Id + '"' + selected + '>' + escapeHtml(v.Name) + '</option>';
@@ -572,7 +583,8 @@ function reloadFromItem(instance, page, params, item, user) {
     // Render the main information for the item
     renderName(item, page.querySelector('.nameContainer'), params.context);
     renderDetails(page, instance, item, apiClient, params.context);
-    renderTrackSelections(page, instance, item);
+    renderTrackSelections(page, instance, item, true);
+    renderSelectedMediaSourceInfo(page, item, instance._currentPlaybackMediaSources || []);
 
     renderSeriesTimerEditor(page, item, apiClient, user);
     renderTimerEditor(page, item, apiClient, user);
@@ -2143,12 +2155,7 @@ export default function (view, params) {
     }
 
     function updateMiscInfo() {
-        const selectedMediaSource = getSelectedMediaSource(view, self._currentPlaybackMediaSources);
-        renderMiscInfo(view, {
-            // patch currentItem (primary item) with details from the selected MediaSource:
-            ...currentItem,
-            ...selectedMediaSource
-        });
+        renderSelectedMediaSourceInfo(view, currentItem, self._currentPlaybackMediaSources);
     }
 
     // When the user picks an alternate version, fetch that Video item's own DTO

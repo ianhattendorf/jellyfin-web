@@ -208,6 +208,15 @@ export function canEditSubtitles (user, item) {
            || user.Policy.IsAdministrator;
 }
 
+export function canEditBluRay(user, item) {
+    return !!user?.Policy?.IsAdministrator
+        && item?.MediaType === MediaType.Video
+        && item?.VideoType === 'BluRay'
+        && !item?.IsVirtualItem
+        && (!item?.LocationType || item.LocationType === LocationType.FileSystem)
+        && !isLocalItem(item);
+}
+
 export function canEditLyrics (user, item) {
     if (item.MediaType !== MediaType.Audio) {
         return false;
@@ -361,6 +370,7 @@ export default {
     canEdit: canEdit,
     canEditImages: canEditImages,
     canEditSubtitles,
+    canEditBluRay,
     canEditLyrics,
     canShare: canShare,
     enableDateAddedDisplay: enableDateAddedDisplay,
